@@ -1,188 +1,375 @@
-/* ==========================================================================
-   CONFIGURAÇÃO DE FONTES & VARIÁVEIS GLOBAIS
+//* ==========================================================================
+   1. CORE & VARIÁVEIS DE COR (INSPIRADO NO SNEAKER OG)
    ========================================================================== */
 @import url('https://googleapis.com');
 
 :root {
-    --bg-main: #050507;
-    --bg-card: rgba(24, 24, 27, 0.4);
-    --bg-card-hover: rgba(39, 39, 42, 0.6);
-    --border-color: rgba(63, 63, 70, 0.5);
-    --border-hover: rgba(113, 113, 122, 0.8);
+    --bg-deep: #030305;
+    --bg-surface: #0a0a0f;
+    --bg-card: rgba(16, 16, 24, 0.45);
+    --bg-card-hover: rgba(24, 24, 37, 0.75);
     
-    /* Cores de Identidade Air Max 95 */
+    /* Degradê anatômico clássico da lateral do AM95 */
     --am-volt: #ccff00;
-    --am-gray-100: #f4f4f5;
-    --am-gray-400: #a1a1aa;
-    --am-gray-700: #3f3f46;
-    --am-gray-900: #09090b;
+    --am-light: #f4f4f6;
+    --am-gray-soft: #a1a1aa;
+    --am-gray-dark: #27272a;
+    --am-border: rgba(63, 63, 70, 0.35);
+    
+    --shadow-neon: 0 0 20px rgba(204, 255, 0, 0.15);
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ==========================================================================
-   ESTILOS GERAIS DA INTERFACE
+   2. ESTRUTURA GLOBAL E BACKDROP DE ESTÚDIO
    ========================================================================== */
-body {
-    background-color: var(--bg-main);
-    color: var(--am-gray-100);
-    font-family: 'Space Grotesk', sans-serif;
+* {
+    box-sizing: border-box;
     margin: 0;
-    min-height: screen;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--am-light);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    padding: 3rem 1.5rem;
+    overflow-x: hidden;
+    line-height: 1.5;
+    
+    /* Iluminação ambiente técnica */
     background-image: 
-        radial-gradient(circle at 10% 20%, rgba(204, 255, 0, 0.02) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(147, 51, 234, 0.02) 0%, transparent 40%);
+        radial-gradient(circle at 5% 10%, rgba(204, 255, 0, 0.03) 0%, transparent 35%),
+        radial-gradient(circle at 95% 90%, rgba(147, 51, 234, 0.03) 0%, transparent 40%);
     background-attachment: fixed;
 }
 
-/* Tipografia Corporativa Nike Lab */
-.logo-font {
-    font-family: 'Syncopate', sans-serif;
-    letter-spacing: -0.05em;
-    text-transform: uppercase;
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
 }
 
 /* ==========================================================================
-   EFEITO ANATÔMICO AIR MAX (LINHAS DE CAMADAS)
+   3. PAINEL DO CABEÇALHO (INTERFACE DE PESQUISA)
    ========================================================================== */
-.anatomy-lines {
+.header-panel {
+    position: relative;
+    background: var(--bg-surface);
+    border: 1px solid var(--am-border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    backdrop-filter: blur(20px);
+}
+
+@media (min-width: 768px) {
+    .header-panel {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+/* Linhas horizontais que representam as costelas e camadas do Air Max */
+.header-panel::before {
+    content: '';
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-    background-size: 100% 6px;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 100% 5px;
     pointer-events: none;
-    opacity: 0.6;
+}
+
+.title-group h1 {
+    font-family: 'Syncopate', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.title-group h1 span {
+    color: var(--am-volt);
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.3);
+}
+
+.title-group p {
+    color: var(--am-gray-soft);
+    font-size: 0.95rem;
+    max-width: 650px;
+    font-weight: 300;
+}
+
+/* Painel Ativo de Estatísticas */
+.stats-badge {
+    background: #000;
+    border: 1px solid var(--am-border);
+    padding: 1rem 2rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.stats-badge .number {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--am-volt);
+    font-family: monospace;
+    display: block;
+}
+
+.stats-badge .label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--am-gray-soft);
+    font-weight: 600;
 }
 
 /* ==========================================================================
-   COMPONENTES: CARDS (EFEITO GRADIENTE DE ANATOMIA HUMANA)
+   4. SISTEMA DE FILTROS E BUSCA POR DNA CROMÁTICO
    ========================================================================== */
+.controls-panel {
+    background: rgba(10, 10, 15, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 1.25rem;
+    border-radius: 20px;
+    margin-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    backdrop-filter: blur(10px);
+}
+
+@media (min-width: 768px) {
+    .controls-panel {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .search-box { width: 400px; }
+}
+
+.search-box input {
+    width: 100%;
+    background: #050507;
+    border: 1px solid var(--am-border);
+    color: var(--am-light);
+    padding: 0.85rem 1.25rem;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: var(--transition-smooth);
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--am-volt);
+    box-shadow: var(--shadow-neon);
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 0.6rem;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.tab-btn {
+    background: rgba(24, 24, 32, 0.5);
+    border: 1px solid var(--am-border);
+    color: var(--am-gray-soft);
+    padding: 0.6rem 1.25rem;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.tab-btn:hover {
+    color: #fff;
+    border-color: var(--am-gray-soft);
+    background: rgba(39, 39, 52, 0.5);
+}
+
+.tab-btn.active {
+    background: var(--am-volt);
+    color: #000;
+    border-color: var(--am-volt);
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(204, 255, 0, 0.2);
+}
+
+/* ==========================================================================
+   5. MÓDULOS DE EXIBIÇÃO: LAB CARDS (MUSEU VIRTUAL)
+   ========================================================================== */
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
 .sneaker-card {
     background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 1.25rem;
-    padding: 1.5rem;
+    border: 1px solid var(--am-border);
+    border-radius: 24px;
+    padding: 2rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    overflow: hidden;
-    backdrop-filter: blur(12px);
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(16px);
 }
 
-/* Efeito de destaque nas bordas ao passar o mouse */
 .sneaker-card:hover {
+    transform: translateY(-6px);
     border-color: var(--am-volt);
     background: var(--bg-card-hover);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(204, 255, 0, 0.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), var(--shadow-neon);
 }
 
-/* Caixa interna de inspiração e DNA */
-.dna-box {
-    background: rgba(9, 9, 11, 0.6);
-    border: 1px solid rgba(63, 63, 70, 0.3);
-    border-radius: 0.75rem;
-    padding: 0.85rem;
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 1.25rem;
 }
 
-/* ==========================================================================
-   SISTEMA DE PALETA CROMÁTICA HEXADECIMAL
-   ========================================================================== */
-.color-badge {
+.badge-year {
+    font-size: 0.75rem;
+    font-family: monospace;
+    font-weight: 700;
+    background: rgba(204, 255, 0, 0.05);
+    border: 1px solid rgba(204, 255, 0, 0.2);
+    padding: 0.35rem 0.65rem;
+    border-radius: 8px;
+    color: var(--am-volt);
+}
+
+.badge-cat {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--am-gray-soft);
+}
+
+.sneaker-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.6rem;
+    color: #fff;
+}
+
+.sneaker-card .description {
+    font-size: 0.85rem;
+    color: var(--am-gray-soft);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+/* Caixa de DNA Genético Interna */
+.dna-box {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.dna-title {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--am-gray-dark);
+    display: block;
+    margin-bottom: 0.35rem;
+    letter-spacing: 1px;
+}
+
+.dna-text {
+    font-size: 0.8rem;
+    color: #e4e4e7;
+    font-weight: 400;
+}
+
+/* Rodapé do Card e Paleta Hex */
+.card-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.palette-title {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.color-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.color-pill {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    background: rgba(5, 5, 7, 0.8);
-    border: 1px solid rgba(63, 63, 70, 0.3);
+    gap: 0.45rem;
+    background: #050507;
+    border: 1px solid rgba(255, 255, 255, 0.04);
     padding: 0.35rem 0.6rem;
-    border-radius: 0.5rem;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.65rem;
-    font-weight: bold;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-family: monospace;
+    font-weight: 600;
 }
 
-.color-dot {
-    width: 0.85rem;
-    height: 0.85rem;
+.color-circle {
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
-    border: 1px solid rgba(0, 0, 0, 0.5);
-    box-shadow: inset 0 0 4px rgba(0,0,0,0.3);
+    border: 1px solid rgba(0, 0, 0, 0.6);
+    display: inline-block;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
 }
 
 /* ==========================================================================
-   INPUTS & BOTÕES DE FILTRO INTERATIVOS
-   ========================================================================== */
-.search-input {
-    width: 100%;
-    background-color: var(--am-gray-900);
-    border: 1px solid var(--border-color);
-    color: var(--am-gray-100);
-    border-radius: 0.75rem;
-    padding: 0.75rem 1rem 0.75rem 2.5rem;
-    font-size: 0.85rem;
-    transition: all 0.3s ease;
-}
-
-.search-input:focus {
-    outline: none;
-    border-color: var(--am-volt);
-    box-shadow: 0 0 0 1px var(--am-volt);
-}
-
-/* Estado inativo das abas */
-.tab-button {
-    background: rgba(24, 24, 27, 0.6);
-    color: var(--am-gray-400);
-    border: 1px solid var(--border-color);
-    padding: 0.5rem 1.25rem;
-    border-radius: 0.75rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.tab-button:hover {
-    background: rgba(39, 39, 42, 0.8);
-    color: var(--am-gray-100);
-}
-
-/* Estado ativo do filtro (Destaque em Volt) */
-.tab-button.active {
-    background: var(--am-volt);
-    color: var(--am-gray-900);
-    border-color: var(--am-volt);
-}
-
-/* ==========================================================================
-   SCROLLBAR & ELEMENTOS DE SUPORTE
+   6. SCROLLBAR CUSTOMIZADA
    ========================================================================== */
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
 }
 ::-webkit-scrollbar-track {
-    background: var(--am-gray-900);
+    background: var(--bg-deep);
 }
 ::-webkit-scrollbar-thumb {
-    background: var(--am-gray-700);
-    border-radius: 3px;
+    background: var(--am-gray-dark);
+    border-radius: 4px;
+    border: 2px solid var(--bg-deep);
 }
 ::-webkit-scrollbar-thumb:hover {
     background: var(--am-volt);
-}
-
-/* Animação Pulsante para os indicadores do Lab */
-@keyframes pulse-neon {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.1); }
-}
-.neon-pulse-dot {
-    width: 8px;
-    height: 8px;
-    background-color: var(--am-volt);
-    border-radius: 50%;
-    animation: pulse-neon 2s infinite ease-in-out;
 }
