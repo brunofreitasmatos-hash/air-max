@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIR MAX 95 // DIGITAL ARCHIVE & LAB</title>
+    <!-- Tailwind CSS para layouts responsivos de alta performance -->
+    <script src="https://tailwindcss.com"></script>
+    <style>
+        @import url('https://googleapis.com');
+        
+        body {
+            background-color: #050507;
+            font-family: 'Space Grotesk', sans-serif;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(132, 204, 22, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(147, 51, 234, 0.03) 0%, transparent 40%);
+        }
+        
+        .logo-font {
+            font-family: 'Syncopate', sans-serif;
+        }
+
+        /* Efeito de linhas simulando as camadas de anatomia do AM95 */
+        .anatomy-lines {
+            background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 100% 4px;
+        }
+
+        /* Custom Scrollbar futurista */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #84cc16;
+        }
+    </style>
+</head>
+<body class="text-zinc-100 antialiased min-h-screen">
+
+    <!-- Interface Principal -->
+    <div class="max-w-7xl mx-auto p-4 md:p-10">
+        
+        <!-- Header Complexo estilo Dashboard de Colecionador -->
+        <header class="border border-zinc-800/80 bg-zinc-900/20 backdrop-blur-md rounded-3xl p-6 md:p-8 mb-8 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 relative overflow-hidden">
+            <div class="absolute inset-0 anatomy-lines opacity-40 pointer-events-none"></div>
+            
+            <div class="relative z-10">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+                    <span class="text-xs uppercase tracking-widest text-zinc-500 font-mono font-bold">SERGIO LOZANO LAB // CORE DATABASE</span>
+                </div>
+                <h1 class="logo-font text-2xl md:text-4xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-400 to-zinc-600">
+                    AIR MAX 95<span class="text-lime-400">.</span>
+                </h1>
+                <p class="text-zinc-400 text-xs md:text-sm mt-1 max-w-xl">
+                    Mapeamento genético, catalogação de cores e preservação histórica do design inspirado na anatomia humana e costelas texturizadas.
+                </p>
+            </div>
+
+            <!-- Painel de Estatísticas Ativas -->
+            <div class="flex gap-4 w-full lg:w-auto relative z-10">
+                <div class="bg-zinc-950/80 border border-zinc-800 p-4 rounded-2xl flex-1 lg:flex-initial text-center lg:min-w-[140px]">
+                    <span id="totalCounter" class="block text-3xl font-bold font-mono text-lime-400">0</span>
+                    <span class="text-[10px] text-zinc-500 uppercase tracking-wider font-bold">Catalogados</span>
+                </div>
+                <div class="bg-zinc-950/80 border border-zinc-800 p-4 rounded-2xl flex-1 lg:flex-initial text-center lg:min-w-[140px]">
+                    <span id="activeCounter" class="block text-3xl font-bold font-mono text-white">0</span>
+                    <span class="text-[10px] text-zinc-500 uppercase tracking-wider font-bold">Filtrados</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Filtros Avançados e Caixa de Pesquisa -->
+        <section class="bg-zinc-900/10 border border-zinc-800/50 rounded-2xl p-4 mb-8 flex flex-col md:flex-row gap-4 justify-between items-center">
+            
+            <!-- Input de Busca Inteligente -->
+            <div class="relative w-full md:w-96">
+                <input 
+                    type="text" 
+                    id="searchBar" 
+                    placeholder="Filtrar por nome, paleta hex, ano ou conceito..." 
+                    class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 pl-10 text-xs focus:outline-none focus:border-lime-400 text-zinc-300 font-mono transition"
+                >
+                <span class="absolute left-3.5 top-3.5 text-zinc-600 text-xs">⚡</span>
+            </div>
+
+            <!-- Abas de Categoria -->
+            <div class="flex gap-1.5 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
+                <button onclick="changeCategory('ALL')" id="tab-ALL" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase transition bg-lime-400 text-zinc-950">Todos</button>
+                <button onclick="changeCategory('OG')" id="tab-OG" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase transition bg-zinc-900/60 text-zinc-400 hover:bg-zinc-800">Originais 95</button>
+                <button onclick="changeCategory('COLAB')" id="tab-COLAB" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase transition bg-zinc-900/60 text-zinc-400 hover:bg-zinc-800">Colabs</button>
+                <button onclick="changeCategory('VAULT')" id="tab-VAULT" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase transition bg-zinc-900/60 text-zinc-400 hover:bg-zinc-800">Raridades / Vault</button>
+            </div>
+        </section>
+
+        <!-- Painel de Exibição de Sneakers -->
+        <main id="archiveGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Injetado dinamicamente por JS -->
+        </main>
+    </div>
+
+    <!-- Script de Banco de Dados Embutido e Lógica Complexa -->
+    <script>
+        // Banco de Dados Nativo Complexo das Cores do AM95
+        const database = [
+            {
+                id: "am95-neon",
+                name: "OG Neon / Volt",
+                year: 1995,
+                designer: "Sergio Lozano",
+                category: "OG",
+                rarity: "Ícone Mundial",
+                hexColors: ["#0d0d0d", "#404040", "#8c8c8c", "#ccff00"],
+                inspiration: "Fibras musculares humanas em degradê cinza com tendões fluorescentes.",
+                history: "Lozano foi avisado de que a cor neon e a sola preta não venderiam. Tornou-se um dos maiores marcos da história da cultura sneaker."
+            },
+            {
+                id: "am95-grape",
+                name: "OG Grape",
+                year: 1995,
+                designer: "Sergio Lozano",
+                category: "OG",
+                rarity: "Clássico Clássico",
+                hexColors: ["#ffffff", "#5c2d91", "#00a896", "#737373"],
+                inspiration: "Cores da cultura atlética dos anos 90, transição direta das pistas para as ruas.",
+                history: "Lançado originalmente como modelo exclusivo feminino, mas quebrou barreiras e virou febre imediata no público geral e no Hip-Hop de NY."
+            },
+            {
+                id: "am95-greedy",
+                name: "Greedy 1.0 (What The)",
+                year: 2015,
+                designer: "Nike Special Project",
+                category: "VAULT",
+                rarity: "Raridade Alta",
+                hexColors: ["#ccff00", "#5c2d91", "#e65c00", "#0080ff"],
+                inspiration: "Colagem matemática e anatômica das quatro colorways mais famosas do tênis.",
+                history: "Lançado em comemoração aos 20 anos do modelo. Cada pé do tênis carrega painéis e linguetas totalmente assimétricos."
+            },
+            {
+                id: "am95-stussy",
+                name: "Stüssy Loyal Blue",
+                year: 2015,
+                designer: "Stüssy Collaboration",
+                category: "COLAB",
+                rarity: "Grail de Colecionador",
+                hexColors: ["#1e3a8a", "#090d16", "#ffffff", "#dc2626"],
+                inspiration: "Minimalismo militar, tecidos balísticos e cultura urbana de skate californiana.",
+                history: "Uma colab limpa que trocou o degradê clássico por painéis lisos em tons azuis escuros profundos e uma lingueta de lona utilitária."
+            },
+            {
+                id: "am95-atmos",
+                name: "Atmos Animal Pack",
+                year: 2018,
+                designer: "Koji / Atmos",
+                category: "COLAB",
+                rarity: "Estritamente Limitado",
+                hexColors: ["#000000", "#b45309", "#9a3412", "#dc2626"],
+                inspiration: "Zoológico urbano e texturas de pelagem animal selvagem (Tigre, Leopardo, Zebra).",
+                history: "A renomada boutique japonesa Atmos cobriu todo o AM95 com texturas sintéticas de pelos de animais, criando impacto visual instantâneo."
+            },
+            {
+                id: "am95-parra",
+                name: "Piet Parra (Running Man)",
+                year: 2008,
+                designer: "Piet Parra",
+                category: "VAULT",
+                rarity: "Raridade Extrema",
+                hexColors: ["#18181b", "#db2777", "#2563eb", "#ea580c"],
+                inspiration: "Arte pop abstrata e cartuns satíricos holandeses.",
+                history: "Desenhado em pequenas quantidades para o pack 'Running Man', combina painéis pretos de camurça premium com traços berrantes em rosa e azul."
+            }
+        ];
+
+        let selectedCategory = "ALL";
+        let searchText = "";
+
+        function renderArchive() {
+            const grid = document.getElementById("archiveGrid");
+            grid.innerHTML = "";
+
+            // Filtros combinados complexos

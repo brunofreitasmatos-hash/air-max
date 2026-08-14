@@ -1,0 +1,188 @@
+/* ==========================================================================
+   CONFIGURAÇÃO DE FONTES & VARIÁVEIS GLOBAIS
+   ========================================================================== */
+@import url('https://googleapis.com');
+
+:root {
+    --bg-main: #050507;
+    --bg-card: rgba(24, 24, 27, 0.4);
+    --bg-card-hover: rgba(39, 39, 42, 0.6);
+    --border-color: rgba(63, 63, 70, 0.5);
+    --border-hover: rgba(113, 113, 122, 0.8);
+    
+    /* Cores de Identidade Air Max 95 */
+    --am-volt: #ccff00;
+    --am-gray-100: #f4f4f5;
+    --am-gray-400: #a1a1aa;
+    --am-gray-700: #3f3f46;
+    --am-gray-900: #09090b;
+}
+
+/* ==========================================================================
+   ESTILOS GERAIS DA INTERFACE
+   ========================================================================== */
+body {
+    background-color: var(--bg-main);
+    color: var(--am-gray-100);
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0;
+    min-height: screen;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(204, 255, 0, 0.02) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(147, 51, 234, 0.02) 0%, transparent 40%);
+    background-attachment: fixed;
+}
+
+/* Tipografia Corporativa Nike Lab */
+.logo-font {
+    font-family: 'Syncopate', sans-serif;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   EFEITO ANATÔMICO AIR MAX (LINHAS DE CAMADAS)
+   ========================================================================== */
+.anatomy-lines {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 6px;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   COMPONENTES: CARDS (EFEITO GRADIENTE DE ANATOMIA HUMANA)
+   ========================================================================== */
+.sneaker-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+}
+
+/* Efeito de destaque nas bordas ao passar o mouse */
+.sneaker-card:hover {
+    border-color: var(--am-volt);
+    background: var(--bg-card-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(204, 255, 0, 0.05);
+}
+
+/* Caixa interna de inspiração e DNA */
+.dna-box {
+    background: rgba(9, 9, 11, 0.6);
+    border: 1px solid rgba(63, 63, 70, 0.3);
+    border-radius: 0.75rem;
+    padding: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+/* ==========================================================================
+   SISTEMA DE PALETA CROMÁTICA HEXADECIMAL
+   ========================================================================== */
+.color-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(5, 5, 7, 0.8);
+    border: 1px solid rgba(63, 63, 70, 0.3);
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.5rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.65rem;
+    font-weight: bold;
+}
+
+.color-dot {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.3);
+}
+
+/* ==========================================================================
+   INPUTS & BOTÕES DE FILTRO INTERATIVOS
+   ========================================================================== */
+.search-input {
+    width: 100%;
+    background-color: var(--am-gray-900);
+    border: 1px solid var(--border-color);
+    color: var(--am-gray-100);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--am-volt);
+    box-shadow: 0 0 0 1px var(--am-volt);
+}
+
+/* Estado inativo das abas */
+.tab-button {
+    background: rgba(24, 24, 27, 0.6);
+    color: var(--am-gray-400);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-button:hover {
+    background: rgba(39, 39, 42, 0.8);
+    color: var(--am-gray-100);
+}
+
+/* Estado ativo do filtro (Destaque em Volt) */
+.tab-button.active {
+    background: var(--am-volt);
+    color: var(--am-gray-900);
+    border-color: var(--am-volt);
+}
+
+/* ==========================================================================
+   SCROLLBAR & ELEMENTOS DE SUPORTE
+   ========================================================================== */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--am-gray-900);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--am-gray-700);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--am-volt);
+}
+
+/* Animação Pulsante para os indicadores do Lab */
+@keyframes pulse-neon {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.1); }
+}
+.neon-pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--am-volt);
+    border-radius: 50%;
+    animation: pulse-neon 2s infinite ease-in-out;
+}
